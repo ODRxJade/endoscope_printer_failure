@@ -1,6 +1,8 @@
-# 📦 Project Title
+# 📦 AI Print Error Detection
 
-> A short description of your project — what it does, why it matters, and who it's for.
+> Detecting print failures early can prevent hours of wasted time, conserve material, and protect your 3D printer hardware. This project leverages computer vision and AI to monitor 3D prints in real time and automatically detect common print errors—such as layer shifting, spaghetti failures, or nozzle clogs—before they escalate.
+
+Developed as part of Monash Automations Lab’s research into intelligent manufacturing systems, this system aims to enhance the reliability and sustainability of additive manufacturing workflows.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Build](https://img.shields.io/badge/build-passing-brightgreen)
@@ -24,8 +26,11 @@
 
 ## 🧾 About
 
-Describe the motivation, background, or inspiration behind the project.  
-What problem does it solve? Who is it for?
+This project was born out of a practical need within the Monash Automations (MA) Lab: minimizing failed 3D prints that waste time, filament, and machine uptime. While open source print monitoring solutions exist, they often struggle to adapt to specific hardware setups, lighting conditions, and unique failure modes present in different environments.
+
+Our motivation is to create a custom built, highly accurate error detection system tailored specifically to our lab’s 3D printers and operating conditions. By training our own models and designing a system from the ground up, we aim to ensure greater reliability, reduce resource consumption, and help the MA team focus more on innovation and less on troubleshooting failed prints.
+
+This solution is for engineers, researchers, and makers who want smarter, more reliable 3D printing workflows, especially in settings where precision and uptime matter.
 
 ---
 
