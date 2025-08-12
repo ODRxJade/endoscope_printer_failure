@@ -12,9 +12,9 @@ import time
 
 # === Setup ===
 os.makedirs("images/", exist_ok=True)
-index_folder = "images/footage_index.txt"
+index_folder = "footage_index.txt"
 
-# 1. Read or initialize fodler index
+# 1. Read or initialize folder index
 if os.path.exists(index_folder):
     with open(index_folder, "r") as f:
         image_folder = int(f.read().strip()) + 1
@@ -39,7 +39,7 @@ try:
         # 3. Save image if response is okay
         if response.status_code == 200:
             filename = f"image_{Imageindex}.jpg"
-            filepath = os.path.join(f"images/footage_{image_folder}", filename)
+            filepath = os.path.join(f"images/footage_{image_folder}", f"footage_{image_folder}_{filename}")
 
             with open(filepath, "wb") as f:
                 f.write(response.content)
