@@ -36,8 +36,8 @@ This solution is for engineers, researchers, and makers who want smarter, more r
 
 ## ✨ Features
 
-- ✅ Feature one
-- ✅ Feature two
+- 🚧 Failure Detection
+- 🚧 Printer Control
 - 🚧 Feature in progress
 - ❌ Feature not yet implemented
 
@@ -48,6 +48,9 @@ This solution is for engineers, researchers, and makers who want smarter, more r
 ### Requirements
 
 - List any prerequisites (e.g. Python, Node.js, Docker)
+- PyTorch
+- Python
+- Connection to Monash Automations Locl
 
 ### Setup
 
@@ -58,3 +61,19 @@ cd project-name
 
 # Install dependencies
 pip install -r requirements.txt  # or npm install
+
+# Get Training Footage
+1. Rest footage_index.txt to 0
+2. In capture_frames.py, choose the correct IP address to stream from
+3. Start capture by running capture_frames.py
+4. End capture when print has finished
+    Note: Must stay connected to the local network to capture the frames
+5. Update sessions.csv with:
+    Session ID, eg. footage_1
+    fail frame, eg 20 (leave as the last frame number if there is no fail)
+    Fail type, eg. normal, extrusion, spaghetti, etc
+
+# Sort raw training data
+1. Run automatic_labl_machine.py
+
+#Train Model
