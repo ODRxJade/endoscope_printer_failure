@@ -1,36 +1,60 @@
+from inference import get_model
+import supervision as sv
 import cv2
 import os 
-from datetime import datetime
+
+# Suppress warnings (optional)
+os.environ["PALIGEMMA_ENABLED"] = "False"
+os.environ["FLORENCE2_ENABLED"] = "False"
+os.environ["QWEN_2_5_ENABLED"] = "False"
+
+# Load model ONCE before the loop
+
+model = get_model(
+    model_id="endoscope-ai-camera-detection/2",
+    api_key="zoHC8kvMJiJJnxxuHDlE"
+)
+print("Model loaded")
+
+# Create annotators once
+bounding_box_annotator = sv.BoxAnnotator()
+label_annotator = sv.LabelAnnotator()
 
 
-#Initializing paths,directories and formats
+cap = cv2.VideoCapture(4)
 
-save_dir="/home/jaden/endoscope_project/captured_frames"
-capture_url='http://jaden:8080/?action=stream'
-frames_save=30
-frame_count=0
-file_type=".jpg"
+if not cap.isOpened():
+    print("Error: Could not open camera")
+    exit()
 
-video_stream=cv2.VideoCapture(capture_url)
-
-
-
+print("Press 'q' to quit")
 
 while True:
-    ret,frames=video_stream.read()     #Splits the video capture footage into ret and frames where ret is binary for whether the footage is being captured.
+    ret, frame = cap.read()
+    
+    if not ret:
+        print("No camera stream detected")
+        break
+    
+    # Run inference
+    results = model.infer(frame)[0]
+    
+    # Get detections
+    
+    detections = sv.Detections.from_inference(results)
+    # mask=detections.data["Classes"]!= "underextrosion"
+    
+    # Annotate frame
+    annotated_frame = bounding_box_annotator.annotate(
+        scene=frame, detections=detections)
+    annotated_frame = label_annotator.annotate(
+        scene=annotated_frame, detections=detections)
+    
 
-    if not ret:          
-        print("Error. No frames captured")
-        break 
-    if frame_count % frames_save ==0:
-        timestamp=datetime.now().strftime('%Y%m%d_%H%M%S_%f')
-        filename = f"frame_{timestamp}{file_type}"
-        cv2.imwrite(os.path.join(save_dir, filename), frames)
-        print(f"[INFO] Saved: {filename}")
-
-    cv2.imshow("Live Feed (press q to quit)", frames)
+    cv2.imshow('Defected print', annotated_frame)
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
 
-video_stream.release()
+# Cleanup
+cap.release()
 cv2.destroyAllWindows()
