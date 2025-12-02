@@ -1,2 +1,5 @@
 #Git Ignore
 images/*
+
+#Checkpoints
+checkpoints_version_0/*
