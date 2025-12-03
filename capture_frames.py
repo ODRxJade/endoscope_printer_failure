@@ -35,7 +35,7 @@ try:
     while True:
         # 2. Capture image
         #response = requests.get("http://jaden:8080/?action=snapshot")  #Endopscope IP Address
-        response = requests.get("http://172.24.200.80:8080/?action=snapshot")  # Webcam IP Address
+        response = requests.get("http://172.24.200.81:8080/?action=snapshot")  # Webcam IP Address
 
         # 3. Save image if response is okay
         if response.status_code == 200:
