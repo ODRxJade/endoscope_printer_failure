@@ -1,5 +1,8 @@
-#Git Ignore
+# Images
 images/*
+training_data/*
 
 #Checkpoints
 checkpoints_version_0/*
+models/*
+training_data/*
