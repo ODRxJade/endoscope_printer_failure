@@ -4,8 +4,8 @@
 #           data 
 #
 # Author: Jaden and Nishal
-# Last Modified: 8-11-25 by Nishal
-# Version: 1.0
+# Last Modified: 24-1-26 by Nishal
+# Version: 1.1
 
 import os
 import csv
@@ -28,11 +28,18 @@ with open(CSV_FILE, newline='') as f:
 
 # 3. Process each session
 for session in sessions:
+
+    # Noting down session details
     session_id = session['session_id']
     try:
         fail_frame = int(session['fail_frame'])
     except ValueError:
         print(f"[WARNING] Invalid fail_frame for session {session_id}, skipping.")
+        continue
+    try:
+        start_frame = int(session['start_frame'])
+    except ValueError:
+        print(f"[WARNING] Invalid start_frame for session {session_id}, skipping.")
         continue
     fail_type = session['type'].strip()
 
@@ -44,8 +51,12 @@ for session in sessions:
     # Ensure target folders exist
     normal_dir = os.path.join(TRAINING_DIR, 'normal')
     type_dir = os.path.join(TRAINING_DIR, fail_type)
+    idle_dir = os.path.join(TRAINING_DIR, 'idle')
+    camera_blocked_dir = os.path.join(TRAINING_DIR, 'camera_blocked')
     os.makedirs(normal_dir, exist_ok=True)
     os.makedirs(type_dir, exist_ok=True)
+    os.makedirs(idle_dir, exist_ok=True)
+    os.makedirs(camera_blocked_dir, exist_ok=True)
 
     # Move files
     for filename in os.listdir(session_path):
@@ -58,7 +69,10 @@ for session in sessions:
             continue
 
         src = os.path.join(session_path, filename)
-        if frame_number < fail_frame:
+        
+        if frame_number < start_frame:
+            dest = os.path.join(idle_dir, filename)
+        elif start_frame <= frame_number < fail_frame:
             dest = os.path.join(normal_dir, filename)
         else:
             dest = os.path.join(type_dir, filename)
@@ -75,6 +89,6 @@ for session in sessions:
 
 # 4. Reset sessions.csv after processing
 with open(CSV_FILE, 'w') as f:
-    f.write("session_id,fail_frame,type\n")  # Reset the CSV file
+    f.write("session_id,start_frame,fail_frame,type\n")  # Reset the CSV file
 
 print("[INFO] Processing complete. All sessions organised and footage_index reset.")

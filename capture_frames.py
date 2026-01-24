@@ -3,8 +3,8 @@
 #            and save them in a folder structure that increments with each session.
 #
 # Author: Jaden and Nishal
-# Last Modified: 8-8-25 by Nishal
-# Version: 1.0
+# Last Modified: 24-1-26 by Nishal
+# Version: 1.1
 
 import requests
 import os
@@ -51,7 +51,7 @@ try:
 
         # 4. Increment and wait
         Imageindex += 1
-        time.sleep(1)  # Capture every 1 second
+        time.sleep(120)  # Capture every 2 mins
 
 except KeyboardInterrupt:
     print("\n[INFO] Capture stopped by user.")
